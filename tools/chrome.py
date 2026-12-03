@@ -26,8 +26,6 @@ PAGES = [
     ('truth-and-consequences/index.html', 'book', True),
     ('truth-and-consequences/sample/index.html', 'book', False),
     ('publications/index.html', 'publications', True),
-    ('work/index.html', 'publications', False),
-    ('work/predictions/index.html', 'publications', False),
     ('music/index.html', 'music', True),
     ('writing/index.html', 'writing', True),
     ('writing/selected/index.html', 'writing', False),
@@ -104,8 +102,6 @@ FOOTER = '''<!-- chrome:footer -->
       <li><a href="/truth-and-consequences/">The Book</a></li>
       <li><a href="/truth-and-consequences/sample/">The book&rsquo;s first chapter</a></li>
       <li><a href="/publications/">Publications</a></li>
-      <li><a href="/work/">The research program</a></li>
-      <li><a href="/work/predictions/">The prediction registry</a></li>
       <li><a href="/music/">Music: WAS</a></li>
       <li><a href="/writing/">Writing</a></li>
       <li><a href="/writing/selected/">Selected Drift</a></li>

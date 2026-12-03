@@ -450,8 +450,8 @@ main.wrap h3 { color: var(--ember); font-size: 1.12rem; }
 .buy a.primary, .btn.primary { background: var(--ember); color: #1a1209; border-color: var(--ember); }
 .buy a.primary:hover, .btn.primary:hover { background: #f1b680; }
 .buy .price { opacity: 0.8; }
-.btn.placeholder { border-style: dashed; color: var(--mist); background: transparent; cursor: not-allowed; }
-.btn.placeholder::after { content: "not yet public"; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember); margin-left: 0.3rem; }
+.btn.placeholder { border-style: dashed; color: var(--mist); background: transparent; cursor: default; }
+.btn.placeholder::after { content: "coming December 18"; font-size: 0.66rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ember); margin-left: 0.3rem; }
 
 .toc { columns: 2 19rem; column-gap: 2.5rem; margin: 1.5rem 0 2rem; }
 .toc .part {
