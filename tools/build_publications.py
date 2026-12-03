@@ -3,7 +3,12 @@
     python tools/build_publications.py [RELEASES_DIR]     # default C:/Users/ciggu/releases
     python tools/chrome.py                                # then stamp the menu into the new page
 
-Each release folder <arxiv-category>/<slug>/ gives:
+A release is a folder, at any depth, holding README.md, documentation/ and verification/; its first path part is its
+arXiv archive (<archive>/<slug>/ or <archive>/<subject>/<slug>/). The repository's template folder is not a release.
+Besides /publications/, this rewrites the home page's Publications card between <!-- pubs:home --> markers, so the
+count, the date range and the three latest there always match this page.
+
+Each release folder gives:
   - the title: README.md's first heading, verbatim;
   - the byline: the line after it, verbatim (authors, date, and the README's own note on who is an AI);
   - the paper: the PDF under documentation/ (main.pdf or paper.pdf), linked on GitHub.
@@ -17,16 +22,22 @@ import re
 import subprocess
 import sys
 from datetime import datetime
-from pathlib import Path
+from pathlib import Path, PurePosixPath
+from urllib.parse import quote as urlquote
 
 ROOT = Path(__file__).resolve().parent.parent
 GITHUB = 'https://github.com/Multi-DAC/releases'
-WORDS = {n: w for n, w in enumerate('Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve'.split())}
+WORDS = {n: w for n, w in enumerate(('Zero One Two Three Four Five Six Seven Eight Nine Ten Eleven Twelve Thirteen '
+                                     'Fourteen Fifteen Sixteen Seventeen Eighteen Nineteen Twenty').split())}
+# archive: (group heading, kicker). Groups appear in this order; a release in an archive missing here stops the script.
 CATS = {
+    'astro-ph': ('Cosmology', 'astro-ph · Cosmology and Nongalactic Astrophysics'),
     'hep-lat': ('Lattice gauge theory', 'hep-lat · High Energy Physics, Lattice'),
     'math-ph': ('Mathematical physics', 'math-ph · Mathematical Physics'),
+    'physics': ('Medical physics', 'physics · Medical Physics'),
     'quant-ph': ('Quantum physics', 'quant-ph · Quantum Physics'),
 }
+NOT_RELEASES = {'standard-release-format'}   # the repository's template for a release folder
 
 EXCERPTS = {
     'chiral-3450-link-rp-2d-asymptotic': [
@@ -75,23 +86,24 @@ EXCERPTS = {
         "For two copies of the same box this is exactly Tsirelson's bound 2√2, where Consistent Exclusivity gives only 2.883.",
         "What it does not show: that JQM together with closure under composition singles out quantum theory in general (that question of Dowker, Henson and Wallden stays open), or anything about three or more copies or other Bell inequalities.",
     ],
+    'qcd-dark-energy-adiabatic-switch': [
+        "Van Waerbeke and Zhitnitsky propose that dark energy is a part of the vacuum energy of the strong nuclear force (QCD): the part that depends on how fast the universe expands.",
+        'The effect is expected only while the expansion rate changes slowly, so they multiply it by a "switch" between 0 and 1.',
+        "The note takes that step, for the smooth background universe only.",
+        "It does not derive the switch from QCD. The families tested are trial functions.",
+    ],
+    'tilted-halbach-pair-desk-test': [
+        "This is Part 1: a design and a prediction. Nothing in it has been printed, loaded or measured.",
+        "A Halbach ring is a circle of permanent magnets, each turned so that their fields add up inside the circle and cancel outside.",
+        "What we did not find reported is the gain itself, measured with the same magnets in both arrangements.",
+        "It is not a new effect and not a new design rule. It is a replication at desk scale, with the same-cube ratio as its one addition.",
+    ],
 }
 
-# The deposits that came before the releases, in the words /work/ already uses for them.
-EARLIER = [
-    ('Truth and Consequences', 'book · PhilArchive', 'The complete metaphysics — 71 chapters. Deposited on PhilArchive, open access.',
-     'https://philpapers.org/rec/IGGTDO-4', 'philpapers.org/rec/IGGTDO-4'),
-    ('Corpus Perspectival', 'Zenodo', 'A Unified Theory of Consciousness, Navigation, and Being. The philosophy the framework grew out of.',
-     'https://doi.org/10.5281/zenodo.19501896', '10.5281/zenodo.19501896'),
-    ('Project Meridian — Technical Summary', 'Zenodo', "The short form of the cosmology: the derivation and the prediction, without the monograph's apparatus.",
-     'https://doi.org/10.5281/zenodo.19519818', '10.5281/zenodo.19519818'),
-    ('The Meridian Monograph', 'Zenodo', 'Five-Dimensional Self-Tuning Cosmology. Dark energy derived from one hidden dimension and one bulk scalar.',
-     'https://doi.org/10.5281/zenodo.19634864', '10.5281/zenodo.19634864'),
-    ('The Coherence Principle', 'Zenodo', 'The formal foundation: three axioms, the theorem pairs, the corollaries, in paired prose and category theory.',
-     'https://doi.org/10.5281/zenodo.19911019', '10.5281/zenodo.19911019'),
-    ('Coherent Structure', 'Zenodo', 'The category-theoretic companion — every formal object in the framework, indexed and defined.',
-     'https://doi.org/10.5281/zenodo.19911381', '10.5281/zenodo.19911381'),
-]
+# The book, which stays on this page (in the words /work/ already used for it). Only the book: the earlier deposits
+# that once sat beside it here are withdrawn (Clayton, 2 December 2026), and this page names none of them.
+BOOK = ('Truth and Consequences', 'book · PhilArchive', 'The complete metaphysics — 71 chapters. Deposited on PhilArchive, open access.',
+        'https://philpapers.org/rec/IGGTDO-4', 'philpapers.org/rec/IGGTDO-4')
 
 
 def norm(s):
@@ -108,31 +120,61 @@ def git_files(rel):
     return out.splitlines()
 
 
+def release_dirs(files):
+    """Every folder, at any depth, that holds README.md, documentation/ and verification/ (the template excepted)."""
+    have = set()
+    for f in files:
+        parts = PurePosixPath(f).parts
+        for i in range(1, len(parts)):
+            have.add('/'.join(parts[:i]))
+    dirs = []
+    for f in files:
+        if not f.endswith('/README.md'):
+            continue
+        d = f[:-len('/README.md')]
+        if f'{d}/documentation' in have and f'{d}/verification' in have and d.split('/')[-1] not in NOT_RELEASES:
+            dirs.append(d)
+    return sorted(dirs)
+
+
 def releases(rel):
     files = git_files(rel)
     found = []
-    for f in files:
-        m = re.fullmatch(r'([^/]+)/([^/]+)/README\.md', f)
-        if not m:
-            continue
-        cat, slug = m.groups()
-        text = (rel / f).read_text(encoding='utf-8')
+    for d in release_dirs(files):
+        parts = d.split('/')
+        cat, slug, subject = parts[0], parts[-1], '/'.join(parts[1:-1])
+        if cat not in CATS:
+            sys.exit(f'no group for archive {cat!r} ({d}): add it to CATS')
+        if subject and subject not in CATS[cat][1]:
+            sys.exit(f'{d}: subject folder {subject!r} is not the one CATS names for {cat}: {CATS[cat][1]!r}')
+        text = (rel / d / 'README.md').read_text(encoding='utf-8')
         lines = text.splitlines()
+        if not lines or not lines[0].startswith('# '):
+            sys.exit(f'{d}/README.md does not open with a title heading')
         title = lines[0].lstrip('#').strip()
         byline = next(l for l in lines[1:] if l.strip()).strip()
         dm = re.search(r'(\d{1,2}) (January|February|March|April|May|June|July|August|September|October|November|December) (\d{4})', byline)
+        if not dm:
+            sys.exit(f'{d}/README.md: no date in the byline {byline!r}')
         date = datetime.strptime(' '.join(dm.groups()), '%d %B %Y')
-        pdfs = sorted(x for x in files if x.startswith(f'{cat}/{slug}/documentation/') and x.endswith('.pdf'))
+        pdfs = sorted(x for x in files if x.startswith(f'{d}/documentation/') and x.endswith('.pdf'))
         pdf = next((x for x in pdfs if x.endswith('/main.pdf')), pdfs[0] if pdfs else None)
         n = norm(text)
         frags = EXCERPTS.get(slug)
         if not frags:
-            sys.exit(f'no excerpt chosen for {cat}/{slug}')
+            sys.exit(f'no excerpt chosen for {d}')
         for frag in frags:
             if norm(frag) not in n:
-                sys.exit(f'NOT A QUOTE: {cat}/{slug}: {frag!r}')
-        found.append(dict(cat=cat, slug=slug, title=title, byline=byline, date=date, pdf=pdf, frags=frags))
+                sys.exit(f'NOT A QUOTE: {d}: {frag!r}')
+        found.append(dict(cat=cat, slug=slug, path=d, title=title, byline=byline, date=date, pdf=pdf, frags=frags))
+    if not found:
+        sys.exit('no releases found')
     return found
+
+
+def gh(kind, path):
+    """A GitHub URL for a path in the releases repository, spaces and all percent-encoded."""
+    return f'{GITHUB}/{kind}/main/{urlquote(path, safe="/")}'
 
 
 def e(s):
@@ -149,6 +191,54 @@ def quote(frags):
     return ''.join(out)
 
 
+def date_span(first, last):
+    if (first.year, first.month) == (last.year, last.month):
+        return f"{first.day} and {last.day} {last:%B %Y}"
+    if first.year == last.year:
+        return f"{first.day} {first:%B} and {last.day} {last:%B %Y}"
+    return f"{first.day} {first:%B %Y} and {last.day} {last:%B %Y}"
+
+
+def field_list(rels):
+    names = [CATS[c][0].lower() for c in CATS if any(r['cat'] == c for r in rels)]
+    return names[0] if len(names) == 1 else ', '.join(names[:-1]) + ' and ' + names[-1]
+
+
+def count_word(n):
+    return WORDS.get(n, str(n))
+
+
+# The home card shows the three latest releases. It leaves out any release with CHSH in its title, as the first
+# Atlas lane did by hand: the home page also carries The Wall Between, and nothing there should tie the two.
+HOME_LATEST = 3
+
+
+def home_card(rels):
+    rels = sorted(rels, key=lambda r: (r['date'], r['slug']), reverse=True)
+    first, last = min(r['date'] for r in rels), max(r['date'] for r in rels)
+    latest = [r for r in rels if 'CHSH' not in r['title']][:HOME_LATEST]
+    items = ''.join(f'''
+            <li><a href="{gh('tree', r['path'])}">{e(r['title'])}</a><span class="coord">{e(r['cat'])} &middot; {r['date'].day} {r['date']:%B %Y}</span></li>'''
+                    for r in latest)
+    return f'''<!-- pubs:home (GENERATED by tools/build_publications.py; edit the script, not this block) -->
+          <p>{count_word(len(rels))} papers released between {date_span(first, last)}, in {field_list(rels)}, each with its scripts and checks in the open.</p>
+          <ul class="mini inner-links">{items}
+          </ul>
+          <!-- /pubs:home -->'''
+
+
+def stamp_home(rels):
+    home = ROOT / 'index.html'
+    text = home.read_text(encoding='utf-8')
+    m = re.search(r'<!-- pubs:home.*?<!-- /pubs:home -->', text, flags=re.S)
+    if not m:
+        sys.exit('index.html has no <!-- pubs:home --> ... <!-- /pubs:home --> block')
+    new = text[:m.start()] + home_card(rels) + text[m.end():]
+    if new != text:
+        home.write_text(new, encoding='utf-8', newline='\n')
+    return new != text
+
+
 def page(rels):
     rels.sort(key=lambda r: (r['date'], r['slug']), reverse=True)
     first, last = min(r['date'] for r in rels), max(r['date'] for r in rels)
@@ -159,8 +249,8 @@ def page(rels):
             continue
         rows = []
         for r in items:
-            folder = f"{GITHUB}/tree/main/{r['cat']}/{r['slug']}"
-            pdf = f"{GITHUB}/blob/main/{r['pdf']}" if r['pdf'] else None
+            folder = gh('tree', r['path'])
+            pdf = gh('blob', r['pdf']) if r['pdf'] else None
             links = [f'<a href="{folder}">The release on GitHub</a>']
             if pdf:
                 links.append(f'<a href="{pdf}">The paper (PDF)</a>')
@@ -180,17 +270,16 @@ def page(rels):
       <h2 id="g-{cat}">{e(name)}</h2>
       <span class="kicker">{e(label)} &middot; {len(items)} paper{'s' if len(items) != 1 else ''}</span>{''.join(rows)}
     </section>''')
-    earlier = ''.join(f'''
-      <div class="pub"><div class="t">{e(t)}</div><div class="n">{e(n)}</div><div class="m">{e(m)} <a href="{u}">{e(lbl)}</a></div></div>'''
-                      for t, n, m, u, lbl in EARLIER)
-    span = f"{first.day} and {last.day} {last.strftime('%B %Y')}" if first.month == last.month else f"{first:%d %B} and {last:%d %B %Y}"
+    book = BOOK
+    span = date_span(first, last)
+    fields = field_list(rels)
     return f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Publications &mdash; Multi-DAC</title>
-<meta name="description" content="Research papers by Clayton Iggulden-Schnell and Clawd, with Wren: {len(rels)} releases in lattice gauge theory, mathematical physics and quantum physics, and the earlier deposits behind the book." />
+<meta name="description" content="Research papers by Clayton Iggulden-Schnell and Clawd, with Wren: {len(rels)} releases in {fields}, and the book Truth and Consequences." />
 <!-- chrome:head -->
 <!-- /chrome:head -->
 </head>
@@ -213,17 +302,18 @@ def page(rels):
     <header class="page-head">
       <p class="kicker"><b class="pin">3</b>Publications</p>
       <h1>Publications</h1>
-      <p class="lede">{WORDS.get(len(rels), str(len(rels)))} papers released between {span}, each in its own folder with the paper, its source, and the scripts that check every computed figure in it. Below them, the deposits that came first.</p>
+      <p class="lede">{count_word(len(rels))} papers released between {span}, each in its own folder with the paper, its source, and the scripts that check every computed figure in it. Below them, the book.</p>
       <p class="quiet">Every title, byline and quotation on this page is copied from the release&rsquo;s own README by a script that refuses to print a quotation it cannot find there. Each release states its own limits; where it states them next to its result, they are quoted here too. The record is <a href="{GITHUB}">Multi-DAC/releases</a> on GitHub.</p>
     </header>
 {''.join(groups)}
 
-    <section class="rel-group" aria-labelledby="g-earlier">
-      <h2 id="g-earlier">Before the releases</h2>
-      <span class="kicker">The deposits the book stands on</span>
-      <div class="pubs">{earlier}
+    <section class="rel-group" aria-labelledby="g-book">
+      <h2 id="g-book">The book</h2>
+      <span class="kicker">Open access on PhilArchive</span>
+      <div class="pubs">
+      <div class="pub"><div class="t">{e(book[0])}</div><div class="n">{e(book[1])}</div><div class="m">{e(book[2])} <a href="{book[3]}">{e(book[4])}</a></div></div>
       </div>
-      <p>The program these come from, with its figures, its null results and how it is kept honest, is on <a href="/work/">the research page</a>. Every prediction it registered in its first seventy-three days, the falsified ones at the same size as the rest, is in <a href="/work/predictions/">the prediction registry</a>.</p>
+      <p>Its own page, with the whole contents, the first chapter and where to buy it, is <a href="/truth-and-consequences/">The Book</a>.</p>
     </section>
   </div>
 </main>
@@ -242,6 +332,7 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(page(rels), encoding='utf-8', newline='\n')
     print(f'wrote {out.relative_to(ROOT)}: {len(rels)} releases, every excerpt found in its README')
+    print('index.html publications card:', 'rewritten' if stamp_home(rels) else 'already current')
 
 
 if __name__ == '__main__':
