@@ -36,7 +36,8 @@ seven cards on every size, numbered to match.
   no hamburger: on a phone it wraps to two lines. The footer repeats the whole site map. Games, the book, the music
   and the writing are each one click from home in three ways: the menu, the chart and the legend.
 - Nothing waits for the field. The page is complete HTML first. With JavaScript off, the chart is a still image and
-  the places are an ordinary list of links (`evidence/renders/home_*_nojs.jpg`).
+  the places are an ordinary list of links (`evidence/renders/home_*_nojs.jpg` at commit 1a39f43; the review
+  renders are not part of the site).
 - Every label on the field sits on a veil. The worst ground under a label (the veil over the brightest coast pixel)
   still gives 13.7:1 for the names and 6.9:1 for the place lines (`tools/contrast.py`). The hero text sits on a scrim
   that covers its whole column at 90% at every zoom.
@@ -79,13 +80,13 @@ the game itself uses them. The games' screenshots carry their full colour; the s
   navigates immediately: the zoom is never the door.
 - **The still version, always.** No animation loop runs if the reader prefers reduced motion, if they pressed
   the chart's own "Hold still" switch (remembered), if the tab is hidden, or if the chart is scrolled out of view.
-  Reduced motion and Hold still get one rendered frame, a still image of the field. Measured in
-  `evidence/perf-headed.json`: 0 frames in each of those states.
+  Reduced motion and Hold still get one rendered frame, a still image of the field. Measured by `tools/perf.py`
+  (`evidence/perf-headed.json` at commit 1a39f43): 0 frames in each of those states.
 - **The budget is measured, not assumed.** atlas.js keeps an average of frame intervals. While frames run late it
   lowers the render resolution step by step to half, and only then halves the frame rate. Pixel count is capped
   at 2.2 megapixels whatever the device ratio. Under a 4× CPU throttle every case holds 60 fps on this machine's GPU.
   On Chromium's software renderer, a deliberately bad GPU, the median is still 60 fps and the step-down visibly
-  engages (`evidence/perf-software-gl.json`).
+  engages (`evidence/perf-software-gl.json` at commit 1a39f43).
 - **The game loop.** Silent and 15 s long. It plays only while on screen, never by itself under reduced motion, and
   always has a visible Pause/Play switch. It loads nothing until it is about to be seen.
 
@@ -106,12 +107,13 @@ the game itself uses them. The games' screenshots carry their full colour; the s
 - `tools/chrome.py`: stamps the shared head, menu and footer into every page between markers. `--check` fails if a
   page has drifted.
 - `tools/build_publications.py`: regenerates `/publications/` from a checkout of Multi-DAC/releases.
-- `tools/insets.py` + `tools/inset.html`: render every place inset, and the no-JS chart images, with the live
-  shader itself.
+- `tools/insets.py`: renders every place inset, and the no-JS chart images, with the live shader itself. Its
+  renderer page exists only inside the script's own server, so the site never serves it.
 - `tools/prep_game_media.py`: game captures to WebP. The capture scripts themselves are in the lane directory,
   because they serve the games' exported trees.
 - `tools/shots.py`, `tools/perf.py`, `tools/weight.py`, `tools/contrast.py`: the review renders, the frame
-  measurements, page weights and contrast ratios.
+  measurements, page weights and contrast ratios. Each writes where it is told; keep its output out of the
+  repository, which GitHub Pages serves whole.
 
 ## What a full build would add
 
