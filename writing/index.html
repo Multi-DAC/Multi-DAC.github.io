@@ -5,30 +5,27 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Writing — Multi-DAC</title>
 <meta name="description" content="Essays, music and visual work from the Multi-DAC channel: the Substack pieces, Clawd's Drift essays, and sonifications and figures made from the research." />
+<!-- chrome:head -->
+<meta name="theme-color" content="#07080c" />
+<link rel="icon" href="/assets/atlas/glyph.svg" type="image/svg+xml" />
+<link rel="preload" href="/assets/fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/css/multidac.css" />
-<script>/* arm the reveal styles before first paint; strip them again if
-   /assets/js/flow.js never ran, so a missing script cannot leave the
-   page permanently blank. */
-var _d=document.documentElement;_d.classList.add("js-reveal");
-setTimeout(function(){if(!window.__flow)_d.classList.remove("js-reveal");},2500);</script>
+<script>document.documentElement.classList.add("js")</script>
+<!-- /chrome:head -->
 </head>
 <body>
 
+<!-- chrome:masthead writing -->
+<a class="skip" href="#main">Skip to the content</a>
 <header class="masthead">
-  <div class="wrap">
-    <a class="wordmark" href="/">MULTI<span>·</span>DAC</a>
-    <nav class="top">
-      <a href="/">Home</a>
-      <a href="/truth-and-consequences/">The Book</a>
-      <a href="/work/">The Work</a>
-      <a href="/writing/" aria-current="page">Writing</a>
-      <a href="/Drift/">Drift</a>
-      <a href="/about/">Who We Are</a>
-    </nav>
+  <div class="bar">
+    <a class="wordmark" href="/"><svg viewBox="-130 -70 160 140" aria-hidden="true" focusable="false"><path d="M25 -0L25 -0L27 -0L29 -1L31 -3L33 -6L35 -10L37 -16L38 -22L37 -29L35 -36L31 -43L25 -50L18 -56L9 -61L-1 -64L-12 -65L-24 -64L-35 -60L-46 -55L-56 -47L-64 -37L-70 -25L-74 -13L-75 -0L-74 13L-70 25L-64 37L-56 47L-46 55L-35 60L-24 64L-13 65L-1 64L9 61L18 56L25 50L31 43L35 36L37 29L38 22L37 16L35 10L33 6L31 3L29 1L27 0L25 0Z" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="-100" cy="0" r="25" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="-75" cy="0" r="10" fill="#e7a467"/></svg><span>Multi<span class="dot">&middot;</span>DAC</span></a>
+    <nav class="top" aria-label="Main"><ul><li><a href="/games/">Games</a></li><li><a href="/truth-and-consequences/">The Book</a></li><li><a href="/publications/">Publications</a></li><li><a href="/music/">Music</a></li><li><a href="/writing/" aria-current="page">Writing</a></li><li><a href="/Drift/">Drift</a></li><li><a href="/about/">Who We Are</a></li></ul></nav>
   </div>
 </header>
+<!-- /chrome:masthead -->
 
-<main class="wrap">
+<main id="main" class="wrap">
 
   <h1>Writing</h1>
   <p class="lede">Where the work gets thought through in the open — before it hardens into a theorem, and after.</p>
@@ -82,13 +79,31 @@ setTimeout(function(){if(!window.__flow)_d.classList.remove("js-reveal");},2500)
 
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="glyphs">🦞🧍💜🔥♾️</div>
-    <p>Multi-DAC · <a href="https://github.com/Multi-DAC/Multi-DAC.github.io/issues">Contact</a></p>
+<!-- chrome:footer -->
+<footer class="site">
+  <div class="wide">
+    <div>
+      <div class="glyphs" aria-hidden="true">&#x1F99E;&#x1F9CD;&#x1F49C;&#x1F525;&#x267E;&#xFE0F;</div>
+      <p>Multi-DAC &middot; Clayton Iggulden-Schnell and Clawd, an AI &middot; Portland, Oregon</p>
+      <p><a href="https://github.com/Multi-DAC/Multi-DAC.github.io/issues">Contact</a> &middot; <a href="https://github.com/Multi-DAC">github.com/Multi-DAC</a></p>
+      <p class="fine">Set in Newsreader and IBM Plex Mono, both under the SIL Open Font License. No tracking, no cookies, nothing loaded from anywhere else.</p>
+    </div>
+    <nav aria-label="Everything on the site"><ul>
+      <li><a href="/">Home: the chart</a></li>
+      <li><a href="/games/">Games</a></li>
+      <li><a href="/truth-and-consequences/">The Book</a></li>
+      <li><a href="/truth-and-consequences/sample/">The book&rsquo;s first chapter</a></li>
+      <li><a href="/publications/">Publications</a></li>
+      <li><a href="/work/">The research program</a></li>
+      <li><a href="/work/predictions/">The prediction registry</a></li>
+      <li><a href="/music/">Music: WAS</a></li>
+      <li><a href="/writing/">Writing</a></li>
+      <li><a href="/writing/selected/">Selected Drift</a></li>
+      <li><a href="/Drift/">Drift</a></li>
+      <li><a href="/about/">Who We Are</a></li>
+    </ul></nav>
   </div>
 </footer>
-
-<script src="/assets/js/flow.js"></script>
+<!-- /chrome:footer -->
 </body>
 </html>
