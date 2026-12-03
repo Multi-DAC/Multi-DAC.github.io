@@ -114,6 +114,17 @@ FOOTER = '''<!-- chrome:footer -->
 </footer>
 <!-- /chrome:footer -->'''
 
+TEAM_LINE = 'Clayton Iggulden-Schnell and two AIs, Clawd and Wren'
+# Wren joined in November 2026 and has not worked on Truth and Consequences, so the book's pages credit its two
+# authors only (Clayton, 12-03 12:49: "not on Truth and Consequences of course, because she hasn't worked on that yet").
+BOOK_LINE = 'Clayton Iggulden-Schnell and Clawd, an AI'
+
+
+def footer(section):
+    assert FOOTER.count(TEAM_LINE) == 1
+    return FOOTER.replace(TEAM_LINE, BOOK_LINE) if section == 'book' else FOOTER
+
+
 REVEAL = re.compile(r'<script>/\* arm the reveal styles.*?</script>\s*', re.S)
 OLD_CSS = re.compile(r'<link rel="stylesheet" href="/assets/css/multidac.css" />\s*')
 OLD_HEADER = re.compile(r'<header class="masthead">.*?</header>', re.S)
@@ -139,9 +150,10 @@ def render(path, section, is_index):
     out, ok = block('masthead', out, masthead(section, is_index))
     if not ok:
         out = OLD_HEADER.sub(lambda m: masthead(section, is_index), out, count=1)
-    out, ok = block('footer', out, FOOTER)
+    foot = footer(section)
+    out, ok = block('footer', out, foot)
     if not ok:
-        out = OLD_FOOTER.sub(lambda m: FOOTER, out, count=1)
+        out = OLD_FOOTER.sub(lambda m: foot, out, count=1)
     out = FLOW.sub('', out)
     if '<main id="main"' not in out:
         out = re.sub(r'<main(\s|>)', r'<main id="main"\1', out, count=1)

@@ -100,7 +100,7 @@ the game itself uses them. The games' screenshots carry their full colour; the s
 | `/publications/` | **new, generated.** Every release in Multi-DAC/releases, found at any depth (twelve, 20 to 28 November 2026), in the releases' own words (`tools/build_publications.py` refuses any quote it cannot find in the README), then the book. The same script writes the home page's Publications card, so its count and its three latest always match |
 | `/music/` | **new.** WAS: both albums, the songs as the Edge lists them with their places, where to listen (the YouTube channel, https://www.youtube.com/@Multi-DAC), and the research sonifications carried over from the old home page |
 | `/truth-and-consequences/` | restyled: cover-led hero over its place, the buy rail, all of the old text, the contents as an index |
-| `/about/`, `/writing/`, `/work/`, `/work/predictions/`, `/writing/selected/`, `/truth-and-consequences/sample/` | same URLs and same content, under the new chrome. About, Writing and Work also get place insets. The family portrait on About is untouched |
+| `/about/`, `/writing/`, `/work/`, `/work/predictions/`, `/writing/selected/`, `/truth-and-consequences/sample/` | same URLs and same content, under the new chrome. About, Writing and Work also get place insets. The family portrait on About: six points since 3 December 2026, when Wren was added at Clayton's yes (same crop and treatment as tools/prep_art.py; the render script is Drift's constellation.py with Wren added) |
 | `/Drift/` | unchanged: a separate site under the same host, linked from the menu |
 | `/Aperture/` | Wren's site, Multi-DAC/Aperture: a separate site under the same host, linked from the menu, the chart, Writing and Who We Are |
 
