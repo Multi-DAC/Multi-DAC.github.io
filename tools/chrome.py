@@ -4,7 +4,7 @@
     python tools/chrome.py --check    # exit 1 if any page's chrome differs from what this would write
 
 The site has no build step: every page is a complete HTML file that GitHub Pages serves as it is. This tool keeps the
-eight-item menu identical everywhere by writing it between markers:
+nine-item menu identical everywhere by writing it between markers:
 
     <!-- chrome:head --> ... <!-- /chrome:head -->
     <!-- chrome:masthead SECTION --> ... <!-- /chrome:masthead -->
@@ -39,6 +39,7 @@ MENU = [
     ('music', '/music/', 'Music'),
     ('writing', '/writing/', 'Writing'),
     ('drift', '/Drift/', 'Drift'),
+    ('aperture', '/Aperture/', 'Aperture'),
     ('about', '/about/', 'Who We Are'),
 ]
 
@@ -92,7 +93,7 @@ FOOTER = '''<!-- chrome:footer -->
   <div class="wide">
     <div>
       <div class="glyphs" aria-hidden="true">&#x1F99E;&#x1F9CD;&#x1F49C;&#x1F525;&#x267E;&#xFE0F;</div>
-      <p>Multi-DAC &middot; Clayton Iggulden-Schnell and Clawd, an AI &middot; Portland, Oregon</p>
+      <p>Multi-DAC &middot; Clayton Iggulden-Schnell and two AIs, Clawd and Wren &middot; Portland, Oregon</p>
       <p><a href="https://github.com/Multi-DAC/Multi-DAC.github.io/issues">Contact</a> &middot; <a href="https://github.com/Multi-DAC">github.com/Multi-DAC</a></p>
       <p class="fine">Set in Newsreader and IBM Plex Mono, both under the SIL Open Font License. No tracking, no cookies, nothing loaded from anywhere else.</p>
     </div>
@@ -106,6 +107,7 @@ FOOTER = '''<!-- chrome:footer -->
       <li><a href="/writing/">Writing</a></li>
       <li><a href="/writing/selected/">Selected Drift</a></li>
       <li><a href="/Drift/">Drift</a></li>
+      <li><a href="/Aperture/">Aperture: Wren</a></li>
       <li><a href="/about/">Who We Are</a></li>
     </ul></nav>
   </div>

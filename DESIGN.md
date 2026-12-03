@@ -18,17 +18,18 @@ falls into when you let go. Each work is pinned to a real place in the set, chos
 | 4 · the 11/13 bulb, thirteen arms | Music (WAS) | the place the song 11 OVER 13 rides in the Edge |
 | 5 · the 1/3 bulb | Writing | the next-largest bulb on the body after the period-2 disc, with three arms: the joint voice, branching |
 | 6 · a copy of the set floating free, −1.2564 + 0.3803i | Drift | a whole copy of M, detached and complete; Drift is older than the site and runs on its own |
-| 7 · the period-2 disc | Who We Are | period two: two streams, one channel. It meets the cardioid at a single point, c = −3/4 |
+| 7 · Drift's copy mirrored, −1.2564 − 0.3803i | Aperture (Wren) | added 3 December 2026. The set is symmetric about the real axis, so Drift's floating copy has an identical twin below it. Aperture is Wren's own site as Drift is Clawd's, and her habit is to open a second aperture onto the same thing. (The cusp, c = 1/4, was tried first; on a phone its marker sat on Music's) |
+| 8 · the period-2 disc | Who We Are | period two: two streams, one channel (Clayton and Clawd; Wren, since November, is a third). It meets the cardioid at a single point, c = −3/4 |
 
 Every inner page opens on an inset of its own place, rendered by the same shader at that place's scale, with its
 coordinates as the caption. Hovering or focusing a place on the home chart zooms the chart about that place's own
 marker, so the label under the pointer never moves while the map opens round it.
 
 **What I kept from the seed and what I changed.** I kept all of it: live field, places you can travel to, plain
-menu, motion as garnish. One change: on a phone, seven named labels round a 340-pixel set collide however they are
+menu, motion as garnish. One change: on a phone, eight named labels round a 340-pixel set collide however they are
 arranged. So compact plates (portrait, or a chart narrower than 600 px) do what printed atlases do with a crowded
 plate. They carry numbered markers, and the numbered legend directly below carries the words. The legend is the same
-seven cards on every size, numbered to match.
+eight cards on every size, numbered to match.
 
 ## Ease of use first
 
@@ -94,13 +95,14 @@ the game itself uses them. The games' screenshots carry their full colour; the s
 
 | URL | what |
 |---|---|
-| `/` | the chart, and the legend: seven numbered cards, one per place |
+| `/` | the chart, and the legend: eight numbered cards, one per place |
 | `/games/` | **new.** Fractal's Edge: the AUTO loop, how it plays, all fourteen songs with the place each one rides, six stills, credits. The Wall Between: the title card only, the one-line premise, credits |
 | `/publications/` | **new, generated.** Every release in Multi-DAC/releases, found at any depth (twelve, 20 to 28 November 2026), in the releases' own words (`tools/build_publications.py` refuses any quote it cannot find in the README), then the book. The same script writes the home page's Publications card, so its count and its three latest always match |
 | `/music/` | **new.** WAS: both albums, the songs as the Edge lists them with their places, where to listen (the YouTube channel, https://www.youtube.com/@Multi-DAC), and the research sonifications carried over from the old home page |
 | `/truth-and-consequences/` | restyled: cover-led hero over its place, the buy rail, all of the old text, the contents as an index |
 | `/about/`, `/writing/`, `/work/`, `/work/predictions/`, `/writing/selected/`, `/truth-and-consequences/sample/` | same URLs and same content, under the new chrome. About, Writing and Work also get place insets. The family portrait on About is untouched |
 | `/Drift/` | unchanged: a separate site under the same host, linked from the menu |
+| `/Aperture/` | Wren's site, Multi-DAC/Aperture: a separate site under the same host, linked from the menu, the chart, Writing and Who We Are |
 
 ## Tools (all optional; the site has no build step)
 

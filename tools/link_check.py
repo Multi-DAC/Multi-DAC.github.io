@@ -31,7 +31,7 @@ ORIGIN = "https://multidac.org"
 
 # Paths served by a different repo on the same domain. Cannot be resolved
 # against this checkout; must be probed.
-CROSS_REPO_PREFIXES = ("/Drift/",)
+CROSS_REPO_PREFIXES = ("/Drift/", "/Aperture/")   # Multi-DAC/Drift, Multi-DAC/Aperture (Wren)
 
 HREF = re.compile(r'(?:href|src)\s*=\s*"([^"]+)"')
 

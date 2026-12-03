@@ -162,7 +162,7 @@
     var f = frame ? frame.getBoundingClientRect() : r;
     var fx = f.left - r.left, fy = f.top - r.top, fw = Math.max(40, f.width), fh = Math.max(40, f.height);
     var portrait = fh > fw * 1.12;
-    // compact: seven full labels do not fit round a small plate, so the plate carries numbered markers and the
+    // compact: eight full labels do not fit round a small plate, so the plate carries numbered markers and the
     // numbered legend below it carries the words (the way a printed atlas keys a crowded plate)
     hero.classList.toggle('atlas-compact', portrait || fw < 600);
     var spanRe = M_RE[1] - M_RE[0], spanIm = M_IM[1] - M_IM[0];
