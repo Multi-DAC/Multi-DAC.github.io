@@ -17,8 +17,8 @@ falls into when you let go. Each work is pinned to a real place in the set, chos
 | 3 · the Feigenbaum point, −1.4012 | Publications | where period doubling ends: the precise edge of a limit, which is what the releases prove things about |
 | 4 · the 11/13 bulb, thirteen arms | Music (WAS) | the place the song 11 OVER 13 rides in the Edge |
 | 5 · the 1/3 bulb | Writing | the next-largest bulb on the body after the period-2 disc, with three arms: the joint voice, branching |
-| 6 · a copy of the set floating free, −1.2564 + 0.3803i | Drift | a whole copy of M, detached and complete; Drift is older than the site and runs on its own |
-| 7 · Drift's copy mirrored, −1.2564 − 0.3803i | Aperture (Wren) | added 3 December 2026. The set is symmetric about the real axis, so Drift's floating copy has an identical twin below it. Aperture is Wren's own site as Drift is Clawd's, and her habit is to open a second aperture onto the same thing. (The cusp, c = 1/4, was tried first; on a phone its marker sat on Music's) |
+| 6 · a whole copy of the set, −1.2564 + 0.3803i | Drift | the period-5 copy of M (nucleus −1.256368 + 0.380321i, about 347 times smaller). It can look detached in a coarse picture, but M is connected (Douady and Hubbard, 1982): the copy hangs on filaments, which the face on Drift's front page shows. Until 3 December 2026 this row and the label said "floating free", which is false. Drift is older than the site and runs on its own, and is still joined to it |
+| 7 · Drift's copy mirrored, −1.2564 − 0.3803i | Aperture (Wren) | added 3 December 2026. The set is symmetric about the real axis, so Drift's copy has an identical twin below it. Aperture is Wren's own site as Drift is Clawd's, and her habit is to open a second aperture onto the same thing. (The cusp, c = 1/4, was tried first; on a phone its marker sat on Music's) |
 | 8 · the period-2 disc | Who We Are | period two: two streams, one channel (Clayton and Clawd; Wren, since November, is a third). It meets the cardioid at a single point, c = −3/4 |
 
 Every inner page opens on an inset of its own place, rendered by the same shader at that place's scale, with its
