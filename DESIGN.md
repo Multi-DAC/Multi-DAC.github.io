@@ -96,7 +96,7 @@ the game itself uses them. The games' screenshots carry their full colour; the s
 | `/` | the chart, and the legend: seven numbered cards, one per place |
 | `/games/` | **new.** Fractal's Edge: the AUTO loop, how it plays, all fourteen songs with the place each one rides, six stills, credits. The Wall Between: the title card only, the one-line premise, credits |
 | `/publications/` | **new, generated.** Every release in Multi-DAC/releases, found at any depth (twelve, 20 to 28 November 2026), in the releases' own words (`tools/build_publications.py` refuses any quote it cannot find in the README), then the book. The same script writes the home page's Publications card, so its count and its three latest always match |
-| `/music/` | **new.** WAS: both albums, the songs as the Edge lists them with their places, where to listen (placeholder), and the research sonifications carried over from the old home page |
+| `/music/` | **new.** WAS: both albums, the songs as the Edge lists them with their places, where to listen (the YouTube channel, https://www.youtube.com/@Multi-DAC), and the research sonifications carried over from the old home page |
 | `/truth-and-consequences/` | restyled: cover-led hero over its place, the buy rail, all of the old text, the contents as an index |
 | `/about/`, `/writing/`, `/work/`, `/work/predictions/`, `/writing/selected/`, `/truth-and-consequences/sample/` | same URLs and same content, under the new chrome. About, Writing and Work also get place insets. The family portrait on About is untouched |
 | `/Drift/` | unchanged: a separate site under the same host, linked from the menu |
@@ -122,7 +122,7 @@ the game itself uses them. The games' screenshots carry their full colour; the s
    small lens could draw it next to the cursor on fine pointers (one more shader pass, off under reduced motion).
 3. **Real play links and real video.** `PLAY_EDGE_URL` and `PLAY_WALL_URL` once the jam entries are public; longer
    game videos as YouTube embeds behind a click-to-load facade (no YouTube script until pressed).
-4. **Music links.** `YOUTUBE_URL`, and streaming links once WAS's albums are back on the services; album artwork.
+4. **Music links.** Streaming links once WAS's albums are back on the services; album artwork.
 5. **The whole site generated from one source.** The pages are hand-written HTML stamped by `chrome.py`. A full build
    could generate them from content files with the same no-JS, no-build-to-serve output. It should keep the rule that
    quotations are checked against their sources, as `build_publications.py` does now.
