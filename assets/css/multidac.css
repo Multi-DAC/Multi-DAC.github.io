@@ -5,8 +5,9 @@
  * Type: Newsreader (variable, optical sizes) for reading, IBM Plex Mono for the chart's own voice — coordinates,
  * captions, the menu. Both self-hosted under the SIL Open Font License (assets/fonts/OFL-*.txt).
  *
- * Contrast (WCAG AA, measured in tools/contrast.py): --bone on --sea 15.9:1, --mist on --sea 7.6:1,
- * --ember on --sea 8.3:1, --violet on --sea 8.6:1. Every label on the live field sits on a --veil backing.
+ * Contrast (WCAG AA, measured by tools/contrast.py): --bone on --sea 16.2:1, --mist on --sea 8.1:1,
+ * --ember on --sea 9.4:1, --violet on --sea 9.3:1. Every label on the live field sits on a --veil backing:
+ * bone on that veil over the brightest coast pixel is 13.7:1.
  */
 
 @font-face {
@@ -51,6 +52,7 @@
   --measure: 40rem;
   --wide: 76rem;
   --head: 3.6rem;
+  --text-end: calc(max(0.25rem, (100vw - var(--wide)) / 2) + 32rem);   /* where the home text column ends */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --radius: 4px;
 }
@@ -191,7 +193,7 @@ html:not(.js) .atlas-hero, .atlas-hero.atlas-nogl {
   /* the chart's edge: the sea darkens toward the frame so the page holds it */
   content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background:
-    linear-gradient(90deg, rgba(7, 8, 12, 0.94) 0%, rgba(7, 8, 12, 0.78) 26%, rgba(7, 8, 12, 0) 44%),
+    linear-gradient(90deg, rgba(7, 8, 12, 0.94) 0, rgba(7, 8, 12, 0.9) var(--text-end), rgba(7, 8, 12, 0) calc(var(--text-end) + 14rem)),
     radial-gradient(120% 90% at 65% 50%, transparent 55%, rgba(7, 8, 12, 0.65) 100%);
 }
 .atlas-text {
@@ -283,8 +285,8 @@ html:not(.js) .atlas-hero, .atlas-hero.atlas-nogl {
   border: 1px solid var(--rule-2); font-family: var(--mono); font-weight: 400; font-size: 0.68rem; letter-spacing: 0; color: var(--bone);
   vertical-align: middle;
 }
-.atlas-live .place.dim a { opacity: 0.28; }
-.atlas-live .place.dim::before, .atlas-live .place.dim::after { opacity: 0.35; }
+.atlas-live .place.dim a { opacity: 0; pointer-events: none; }   /* still focusable: Tab reaches it, and focus undims it */
+.atlas-live .place.dim::before, .atlas-live .place.dim::after { opacity: 0; }
 
 .atlas-cartouche {
   position: absolute; right: max(1.25rem, calc((100vw - var(--wide)) / 2 + 1.25rem)); bottom: 1.1rem; z-index: 4;
@@ -332,7 +334,7 @@ html:not(.js) .atlas-scale, .atlas-nogl .atlas-scale, html:not(.js) .atlas-hold,
 }
 /* a phone on its side: a short, wide chart; the text keeps to a narrow column */
 @media (max-height: 520px) and (min-aspect-ratio: 3/2) {
-  .atlas-hero { grid-template-columns: 0.25rem minmax(15rem, 21rem) minmax(0, 1fr); min-height: 30rem; }
+  .atlas-hero { grid-template-columns: 0.25rem minmax(15rem, 21rem) minmax(0, 1fr); min-height: 30rem; --text-end: 21.5rem; }
   .atlas-text { padding: 1.2rem 1rem 1.2rem 1.25rem; }
   .atlas-text h1 { font-size: 1.9rem; margin: 0.4rem 0 0.6rem; }
   .atlas-text .lede { font-size: 0.98rem; }
@@ -361,7 +363,7 @@ html:not(.js) .atlas-scale, .atlas-nogl .atlas-scale, html:not(.js) .atlas-hold,
 .card.span-3 { grid-column: span 3; }
 .card.span-4 { grid-column: span 4; }
 .card.span-6 { grid-column: span 6; }
-.card .kicker { display: flex; justify-content: space-between; gap: 1rem; margin-bottom: 0.7rem; }
+.card .kicker { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.2rem 1rem; margin-bottom: 0.7rem; }
 .card .kicker .where { color: #7f8a99; letter-spacing: 0.04em; text-transform: none; }
 .card h3 { margin: 0 0 0.5rem; font-size: 1.55rem; }
 .card h3 a { text-decoration: none; }

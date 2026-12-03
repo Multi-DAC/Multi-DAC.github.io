@@ -47,6 +47,9 @@ def main():
     ap.add_argument('--reduced', action='store_true')
     ap.add_argument('--nojs', action='store_true')
     ap.add_argument('--scroll', type=int, default=0, help='scroll this many px before the viewport shot')
+    ap.add_argument('--hover', default=None, help='hover this selector (mouse) and wait for the zoom before the shot')
+    ap.add_argument('--tabs', type=int, default=0, help='press Tab this many times before the shot (focus check)')
+    ap.add_argument('--tag', default='', help='suffix for the file name')
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -83,7 +86,15 @@ def main():
                 if a.scroll:
                     pg.evaluate(f'window.scrollTo(0, {a.scroll})')
                     pg.wait_for_timeout(500)
-                tag = '_rm' if a.reduced else ('_nojs' if a.nojs else '')
+                if a.hover:
+                    pg.hover(a.hover)
+                    pg.wait_for_timeout(2600)
+                for _ in range(a.tabs):
+                    pg.keyboard.press('Tab')
+                    pg.wait_for_timeout(120)
+                if a.tabs:
+                    pg.wait_for_timeout(2400)
+                tag = ('_rm' if a.reduced else ('_nojs' if a.nojs else '')) + a.tag
                 pg.screenshot(path=str(out / f'{name}_{w}x{h}{tag}.png'))
                 if a.full:
                     pg.screenshot(path=str(out / f'{name}_{w}x{h}{tag}_full.jpg'), full_page=True, type='jpeg', quality=72)

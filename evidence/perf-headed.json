@@ -1,0 +1,137 @@
+{
+ "mode": "headed, this machine's GPU",
+ "cases": [
+  {
+   "case": "phone upright, 4x CPU",
+   "viewport": [
+    390,
+    844
+   ],
+   "dpr": 2.625,
+   "cpu_throttle": 4,
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "raf": {
+    "frames": 480,
+    "median_ms": 16.7,
+    "fps_median": 59.9,
+    "p95_ms": 16.8,
+    "over_20ms": 0
+   },
+   "field_state": {
+    "quality": 1,
+    "k": 2,
+    "skip": false,
+    "w": 780,
+    "h": 1778
+   }
+  },
+  {
+   "case": "phone sideways, 4x CPU",
+   "viewport": [
+    844,
+    390
+   ],
+   "dpr": 2.625,
+   "cpu_throttle": 4,
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "raf": {
+    "frames": 480,
+    "median_ms": 16.7,
+    "fps_median": 59.9,
+    "p95_ms": 16.8,
+    "over_20ms": 0
+   },
+   "field_state": {
+    "quality": 1,
+    "k": 2,
+    "skip": false,
+    "w": 1688,
+    "h": 960
+   }
+  },
+  {
+   "case": "laptop 1366, 4x CPU",
+   "viewport": [
+    1366,
+    768
+   ],
+   "dpr": 1,
+   "cpu_throttle": 4,
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "raf": {
+    "frames": 481,
+    "median_ms": 16.7,
+    "fps_median": 59.9,
+    "p95_ms": 16.8,
+    "over_20ms": 0
+   },
+   "field_state": {
+    "quality": 1,
+    "k": 1,
+    "skip": false,
+    "w": 1351,
+    "h": 710
+   }
+  },
+  {
+   "case": "desktop 1920, no throttle",
+   "viewport": [
+    1920,
+    1080
+   ],
+   "dpr": 1,
+   "cpu_throttle": 1,
+   "renderer": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5080 (0x00002C02) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+   "raf": {
+    "frames": 481,
+    "median_ms": 16.7,
+    "fps_median": 59.9,
+    "p95_ms": 16.8,
+    "over_20ms": 0
+   },
+   "field_state": {
+    "quality": 1,
+    "k": 1,
+    "skip": false,
+    "w": 1905,
+    "h": 1022
+   }
+  }
+ ],
+ "stops": {
+  "baseline_moving": {
+   "running": true,
+   "frames_in_1.2s": 72
+  },
+  "tab_hidden": {
+   "running": false,
+   "frames_in_1.2s": 0
+  },
+  "tab_visible_again": {
+   "running": true,
+   "frames_in_1.2s": 72
+  },
+  "scrolled_away": {
+   "running": false,
+   "frames_in_1.2s": 0
+  },
+  "scrolled_back": {
+   "running": true,
+   "frames_in_1.2s": 72
+  },
+  "hold_still_pressed": {
+   "running": false,
+   "frames_in_1.2s": 0,
+   "aria_pressed": "true"
+  },
+  "hold_still_released": {
+   "running": true,
+   "frames_in_1.2s": 72
+  },
+  "prefers_reduced_motion": {
+   "running": false,
+   "frames_in_1.2s": 0,
+   "hold_button_hidden": true
+  }
+ }
+}

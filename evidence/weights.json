@@ -1,0 +1,482 @@
+[
+ {
+  "page": "/",
+  "viewport": "390x844@2.625",
+  "requests": 9,
+  "bytes": 650586,
+  "kb": 635.3,
+  "video_bytes": 0,
+  "largest": [
+   [
+    "/assets/games/edge/edge-ride-spiral-1280.webp",
+    287746
+   ],
+   [
+    "/assets/fonts/newsreader-opsz.woff2",
+    132000
+   ],
+   [
+    "/assets/fonts/newsreader-italic.woff2",
+    64520
+   ],
+   [
+    "/assets/atlas/music-900.webp",
+    59076
+   ],
+   [
+    "/assets/css/multidac.css",
+    34304
+   ]
+  ]
+ },
+ {
+  "page": "/",
+  "viewport": "1920x1080@1",
+  "requests": 9,
+  "bytes": 650586,
+  "kb": 635.3,
+  "video_bytes": 0,
+  "largest": [
+   [
+    "/assets/games/edge/edge-ride-spiral-1280.webp",
+    287746
+   ],
+   [
+    "/assets/fonts/newsreader-opsz.woff2",
+    132000
+   ],
+   [
+    "/assets/fonts/newsreader-italic.woff2",
+    64520
+   ],
+   [
+    "/assets/atlas/music-900.webp",
+    59076
+   ],
+   [
+    "/assets/css/multidac.css",
+    34304
+   ]
+  ]
+ },
+ {
+  "page": "/games/",
+  "viewport": "390x844@2.625",
+  "requests": 16,
+  "bytes": 2831152,
+  "kb": 2764.8,
+  "video_bytes": 2162519,
+  "largest": [
+   [
+    "/assets/games/edge/edge-auto.webm",
+    2162519
+   ],
+   [
+    "/assets/fonts/newsreader-opsz.woff2",
+    132000
+   ],
+   [
+    "/assets/games/edge/edge-ride-spiral-640.webp",
+    75510
+   ],
+   [
+    "/assets/games/edge/edge-ride-tunnel-640.webp",
+    73414
+   ],
+   [
+    "/assets/fonts/newsreader-italic.woff2",
+    64520
+   ]
+  ]
+ },
+ {
+  "page": "/games/",
+  "viewport": "1920x1080@1",
+  "requests": 16,
+  "bytes": 2890386,
+  "kb": 2822.6,
+  "video_bytes": 2162519,
+  "largest": [
+   [
+    "/assets/games/edge/edge-auto.webm",
+    2162519
+   ],
+   [
+    "/assets/fonts/newsreader-opsz.woff2",
+    132000
+   ],
+   [
+    "/assets/atlas/games-2000.webp",
+    105840
+   ],
+   [
+    "/assets/games/edge/edge-ride-spiral-640.webp",
+    75510
+   ],
+   [
+    "/assets/games/edge/edge-ride-tunnel-640.webp",
+    73414
+   ]
+  ]
+ },
+ {
+  "page": "/publications/",
+  "viewport": "390x844@2.625",
+  "requests": 5,
+  "bytes": 245325,
+  "kb": 239.6,
+  "video_bytes": 0,
+  "largest": [
+   [
+    "/assets/fonts/newsreader-opsz.woff2",
+    132000
+   ],
+   [
+    "/assets/atlas/publications-900.webp",
+    42790
+   ],
+   [
+    "/assets/css/multidac.css",
+    34304
+   ],
+   [
+    "/publications/",
+    21523
+   ],
+   [
+    "/assets/fonts/plex-mono-400.woff2",
+    14708
+   ]
+  ]
+ },
+ {
+  "page": "/publications/",
+  "viewport": "1920x1080@1",
+  "requests": 5,
+  "bytes": 285519,
+  "kb": 278.8,
+  "video_bytes": 0,
+  "largest": [
+   [
+    "/assets/fonts/newsreader-opsz.woff2",
+    132000
+   ],
+   [
+    "/assets/atlas/publications-2000.webp",
+    82984
+   ],
+   [
+    "/assets/css/multidac.css",
+    34304
+   ],
+   [
+    "/publications/",
+    21523
+   ],
+   [
+    "/assets/fonts/plex-mono-400.woff2",
+    14708
+   ]
+  ]
+ },
+ {
+  "page": "/music/",
+  "viewport": "390x844@2.625",
+  "requests": 7,
+  "bytes": 323449,
+  "kb": 315.9,
+  "video_bytes": 0,
+  "largest": [
+   [
+    "/assets/fonts/newsreader-opsz.woff2",
+    132000
+   ],
+   [
+    "/assets/fonts/newsreader-italic.woff2",
+    64520
+   ],
+   [
+    "/assets/atlas/music-900.webp",
+    59076
+   ],
+   [
+    "/assets/css/multidac.css",
+    34304
+   ],
+   [
+    "/assets/fonts/plex-mono-400.woff2",
+    14708
+   ]
+  ]
+ },
+ {
+  "page": "/music/",
+  "viewport": "1920x1080@1",
+  "requests": 7,
+  "bytes": 413081,
+  "kb": 403.4,
+  "video_bytes": 0,
+  "largest": [
+   [
+    "/assets/atlas/music-2000.webp",
+    148708
+   ],
+   [
+    "/assets/fonts/newsreader-opsz.woff2",
+    132000
+   ],
+   [
+    "/assets/fonts/newsreader-italic.woff2",
+    64520
+   ],
+   [
+    "/assets/css/multidac.css",
+    34304
+   ],
+   [
+    "/assets/fonts/plex-mono-400.woff2",
+    14708
+   ]
+  ]
+ },
+ {
+  "page": "/truth-and-consequences/",
+  "viewport": "390x844@2.625",
+  "requests": 7,
+  "bytes": 323596,
+  "kb": 316.0,
+  "video_bytes": 0,
+  "largest": [
+   [
+    "/assets/fonts/newsreader-opsz.woff2",
+    132000
+   ],
+   [
+    "/assets/fonts/newsreader-italic.woff2",
+    64520
+   ],
+   [
+    "/assets/atlas/book-900.webp",
+    35458
+   ],
+   [
+    "/assets/css/multidac.css",
+    34304
+   ],
+   [
+    "/assets/cover/tandc-cover-500.jpg",
+    27186
+   ]
+  ]
+ },
+ {
+  "page": "/truth-and-consequences/",
+  "viewport": "1920x1080@1",
+  "requests": 7,
+  "bytes": 363676,
+  "kb": 355.2,
+  "video_bytes": 0,
+  "largest": [
+   [
+    "/assets/fonts/newsreader-opsz.woff2",
+    132000
+   ],
+   [
+    "/assets/atlas/book-2000.webp",
+    75538
+   ],
+   [
+    "/assets/fonts/newsreader-italic.woff2",
+    64520
+   ],
+   [
+    "/assets/css/multidac.css",
+    34304
+   ],
+   [
+    "/assets/cover/tandc-cover-500.jpg",
+    27186
+   ]
+  ]
+ },
+ {
+  "page": "/about/",
+  "viewport": "390x844@2.625",
+  "requests": 6,
+  "bytes": 298004,
+  "kb": 291.0,
+  "video_bytes": 0,
+  "largest": [
+   [
+    "/assets/fonts/newsreader-opsz.woff2",
+    132000
+   ],
+   [
+    "/assets/art/constellation-1200.webp",
+    55164
+   ],
+   [
+    "/assets/atlas/about-900.webp",
+    52566
+   ],
+   [
+    "/assets/css/multidac.css",
+    34304
+   ],
+   [
+    "/assets/fonts/plex-mono-400.woff2",
+    14708
+   ]
+  ]
+ },
+ {
+  "page": "/about/",
+  "viewport": "1920x1080@1",
+  "requests": 6,
+  "bytes": 381918,
+  "kb": 373.0,
+  "video_bytes": 0,
+  "largest": [
+   [
+    "/assets/atlas/about-2000.webp",
+    136480
+   ],
+   [
+    "/assets/fonts/newsreader-opsz.woff2",
+    132000
+   ],
+   [
+    "/assets/art/constellation-1200.webp",
+    55164
+   ],
+   [
+    "/assets/css/multidac.css",
+    34304
+   ],
+   [
+    "/assets/fonts/plex-mono-400.woff2",
+    14708
+   ]
+  ]
+ },
+ {
+  "page": "/writing/",
+  "viewport": "390x844@2.625",
+  "requests": 5,
+  "bytes": 239285,
+  "kb": 233.7,
+  "video_bytes": 0,
+  "largest": [
+   [
+    "/assets/fonts/newsreader-opsz.woff2",
+    132000
+   ],
+   [
+    "/assets/atlas/writing-900.webp",
+    49736
+   ],
+   [
+    "/assets/css/multidac.css",
+    34304
+   ],
+   [
+    "/assets/fonts/plex-mono-400.woff2",
+    14708
+   ],
+   [
+    "/writing/",
+    8537
+   ]
+  ]
+ },
+ {
+  "page": "/writing/",
+  "viewport": "1920x1080@1",
+  "requests": 5,
+  "bytes": 328747,
+  "kb": 321.0,
+  "video_bytes": 0,
+  "largest": [
+   [
+    "/assets/atlas/writing-2000.webp",
+    139198
+   ],
+   [
+    "/assets/fonts/newsreader-opsz.woff2",
+    132000
+   ],
+   [
+    "/assets/css/multidac.css",
+    34304
+   ],
+   [
+    "/assets/fonts/plex-mono-400.woff2",
+    14708
+   ],
+   [
+    "/writing/",
+    8537
+   ]
+  ]
+ },
+ {
+  "page": "/work/",
+  "viewport": "390x844@2.625",
+  "requests": 9,
+  "bytes": 934417,
+  "kb": 912.5,
+  "video_bytes": 0,
+  "largest": [
+   [
+    "/assets/figures/meridian/fig1_w0_zeta0.png",
+    294978
+   ],
+   [
+    "/assets/figures/meridian/fig2_wz_comparison.png",
+    193073
+   ],
+   [
+    "/assets/figures/meridian/fig7_forecast.png",
+    151461
+   ],
+   [
+    "/assets/fonts/newsreader-opsz.woff2",
+    132000
+   ],
+   [
+    "/assets/atlas/work-900.webp",
+    51500
+   ]
+  ]
+ },
+ {
+  "page": "/work/",
+  "viewport": "1920x1080@1",
+  "requests": 12,
+  "bytes": 1715290,
+  "kb": 1675.1,
+  "video_bytes": 0,
+  "largest": [
+   [
+    "/assets/figures/portal-thin-spots.png",
+    378856
+   ],
+   [
+    "/assets/figures/meridian/fig1_w0_zeta0.png",
+    294978
+   ],
+   [
+    "/assets/figures/bridge-network.png",
+    290919
+   ],
+   [
+    "/assets/figures/meridian/fig2_wz_comparison.png",
+    193073
+   ],
+   [
+    "/assets/figures/meridian/fig7_forecast.png",
+    151461
+   ]
+  ]
+ }
+]
