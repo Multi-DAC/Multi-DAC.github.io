@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Games: Fractal&rsquo;s Edge and The Wall Between &mdash; Multi-DAC</title>
+<meta name="description" content="Fractal's Edge, a one-button rhythm game riding the edge of the Mandelbrot set to WAS's music, and The Wall Between, a puzzle game. By Clayton Iggulden-Schnell and Clawd, an AI." />
+<!-- chrome:head -->
+<meta name="theme-color" content="#07080c" />
+<link rel="icon" href="/assets/atlas/glyph.svg" type="image/svg+xml" />
+<link rel="preload" href="/assets/fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="/assets/css/multidac.css" />
+<script>document.documentElement.classList.add("js")</script>
+<!-- /chrome:head -->
+</head>
+<body>
+<!-- chrome:masthead games -->
+<a class="skip" href="#main">Skip to the content</a>
+<header class="masthead">
+  <div class="bar">
+    <a class="wordmark" href="/"><svg viewBox="-130 -70 160 140" aria-hidden="true" focusable="false"><path d="M25 -0L25 -0L27 -0L29 -1L31 -3L33 -6L35 -10L37 -16L38 -22L37 -29L35 -36L31 -43L25 -50L18 -56L9 -61L-1 -64L-12 -65L-24 -64L-35 -60L-46 -55L-56 -47L-64 -37L-70 -25L-74 -13L-75 -0L-74 13L-70 25L-64 37L-56 47L-46 55L-35 60L-24 64L-13 65L-1 64L9 61L18 56L25 50L31 43L35 36L37 29L38 22L37 16L35 10L33 6L31 3L29 1L27 0L25 0Z" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="-100" cy="0" r="25" fill="none" stroke="currentColor" stroke-width="10"/><circle cx="-75" cy="0" r="10" fill="#e7a467"/></svg><span>Multi<span class="dot">&middot;</span>DAC</span></a>
+    <nav class="top" aria-label="Main"><ul><li><a href="/games/" aria-current="page">Games</a></li><li><a href="/truth-and-consequences/">The Book</a></li><li><a href="/publications/">Publications</a></li><li><a href="/music/">Music</a></li><li><a href="/writing/">Writing</a></li><li><a href="/Drift/">Drift</a></li><li><a href="/about/">Who We Are</a></li></ul></nav>
+  </div>
+</header>
+<!-- /chrome:masthead -->
+
+<figure class="inset">
+  <picture>
+    <source media="(max-width: 700px)" srcset="/assets/atlas/games-900.webp" />
+    <img src="/assets/atlas/games-2000.webp" width="2000" height="520" alt="" fetchpriority="high" />
+  </picture>
+  <figcaption>Place 1 &middot; Seahorse Valley &middot; c &asymp; &minus;0.7585 + 0.112i, 0.06 across</figcaption>
+</figure>
+
+<main id="main">
+  <div class="wide">
+    <header class="page-head">
+      <p class="kicker"><b class="pin">1</b>Games</p>
+      <h1>Games</h1>
+      <p class="lede">Two games by Clayton Iggulden-Schnell and Clawd, made for the OpenGame Jam #1. Neither is public yet. This is where you will find them when they are.</p>
+    </header>
+
+    <!-- ================================================================ Fractal's Edge -->
+    <section class="game" id="fractals-edge" aria-labelledby="edge-title">
+      <div class="game-head">
+        <h2 id="edge-title">Fractal&rsquo;s Edge</h2>
+        <p class="kicker">A one-button rhythm game &middot; music by WAS</p>
+      </div>
+
+      <div class="game-grid">
+        <div>
+          <div class="screen">
+            <video data-loop muted loop playsinline controls preload="none" width="960" height="540"
+                   poster="/assets/games/edge/edge-auto-poster.webp"
+                   aria-label="Fractal's Edge playing itself in AUTO">
+              <source src="/assets/games/edge/edge-auto.webm" type="video/webm" />
+              <source src="/assets/games/edge/edge-auto.mp4" type="video/mp4" />
+            </video>
+          </div>
+          <p class="screen-note">AUTO, the game playing itself: fifteen seconds of <span lang="en">11 OVER 13</span>, from <i>November</i>. Silent here; in the game the music drives everything.</p>
+        </div>
+
+        <div>
+          <p class="lede">Hold the button to push out toward the dust. Let go to fall in toward the stillness. Ride the edge between them.</p>
+          <p>Fractal&rsquo;s Edge rides the boundary of the Mandelbrot set to Clayton&rsquo;s music. Nothing in it is drawn to look like a fractal: the course is computed from the set itself, and how well you ride is your distance from its edge. Every song is a route through a different place in the set, and the tunnel you fly down is scaled by your combo and cut by a break.</p>
+          <p>Watch it play itself, or switch on BEAT and just tap the beat: the game steers. On a phone, a finger anywhere is the button.</p>
+          <ul class="facts">
+            <li><span>Music</span><span>WAS: the albums <i>November</i> and <i>Waking</i>, their two bonus tracks, and <span lang="en">Broken</span> on the menus</span></li>
+            <li><span>Direction</span><span>Clayton Iggulden-Schnell</span></li>
+            <li><span>Design, code</span><span>Clawd, an AI</span></li>
+            <li><span>Plays in</span><span>A web browser: keyboard, mouse or touch</span></li>
+          </ul>
+          <p><a class="btn placeholder" href="#PLAY_EDGE_URL" data-placeholder="PLAY_EDGE_URL" aria-disabled="true">Play Fractal&rsquo;s Edge</a></p>
+        </div>
+      </div>
+
+      <h3>Fourteen songs, fourteen places</h3>
+      <p class="quiet">Each song&rsquo;s route, in the game&rsquo;s own words.</p>
+      <ul class="songs">
+        <li><b>11 OVER 13</b><span>the 11/13 bulb: thirteen arms</span></li>
+        <li><b>11 BY 2</b><span>the period-2 disc: eleven by two is period 22</span></li>
+        <li><b>11 TO 3</b><span>up the cardioid, the arms counting down 11 to 3</span></li>
+        <li><b>131</b><span>one, then thirty-one: the 1/31 bulb in elephant valley</span></li>
+        <li><b>139</b><span>one, three, nine: round the rabbit to its rabbits</span></li>
+        <li><b>1125</b><span>the 11/25 bulb: twenty-five arms</span></li>
+        <li><b>LOVE (IS A LIE)</b><span>the 2/5 bulb: five arms, each split in two on the biggest drop</span></li>
+        <li><b>CHARON</b><span>down the antenna, period doubling to the Feigenbaum point</span></li>
+        <li><b>I DON&rsquo;T KNOW HOW TO SPEAK</b><span>the golden mean: the number no fraction can say</span></li>
+        <li><b>NONLINEAR</b><span>a whole copy of M on the antenna, at &minus;1.7549</span></li>
+        <li><b>THRASH</b><span>the 3/4 bulb, the wildest ride: four arms</span></li>
+        <li><b>VIDEO DREAM</b><span>down seahorse valley, a zoom that never resolves</span></li>
+        <li><b>WINTERED</b><span>the far north of M: frost dendrites</span></li>
+        <li><b>FLOATING</b><span>a copy of M floating free in the hairs above the period-2 disc</span></li>
+      </ul>
+
+      <h3>From a ride</h3>
+      <div class="stills">
+        <figure><img src="/assets/games/edge/edge-title-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="The title screen: FRACTAL'S EDGE in glowing letters over a dark, grainy fractal, with the instructions hold to push out to the dust, let go to fall in to the stillness." /><figcaption>The title</figcaption></figure>
+        <figure><img src="/assets/games/edge/edge-ride-tunnel-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="Deep in the tunnel: a fractal spiral of many coloured arms converging on the rider's white ring at the centre." /><figcaption>The tunnel, at speed</figcaption></figure>
+        <figure><img src="/assets/games/edge/edge-ride-spiral-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="A spiral of fractal filaments in green, violet and red around the white ring; ON THE BEAT and PERFECT flash on the left." /><figcaption>On the beat</figcaption></figure>
+        <figure><img src="/assets/games/edge/edge-ride-arms-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="Long curved arms of the set sweeping across a deep green and violet field toward the ring." /><figcaption>Arms</figcaption></figure>
+        <figure><img src="/assets/games/edge/edge-ride-filament-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="A single filament of the set's boundary crossing a smooth, rainbow-banded field, the ring riding beside it." /><figcaption>Riding a filament</figcaption></figure>
+        <figure><img src="/assets/games/edge/edge-ride-phrase-640.webp" width="640" height="360" loading="lazy" decoding="async" alt="CLEAN PHRASE plus 4,000 across the top of the screen as the ring passes a frond of the set." /><figcaption>A clean phrase</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- ================================================================ The Wall Between -->
+    <section class="game" id="the-wall-between" aria-labelledby="wall-title">
+      <div class="game-head">
+        <h2 id="wall-title">The Wall Between</h2>
+        <p class="kicker">A puzzle game</p>
+      </div>
+      <div class="game-grid">
+        <div>
+          <div class="screen"><img src="/assets/games/wall/wall-title-1280.webp" srcset="/assets/games/wall/wall-title-640.webp 640w, /assets/games/wall/wall-title-1280.webp 1280w" sizes="(max-width: 900px) 92vw, 46rem" width="1280" height="720" loading="lazy" decoding="async" alt="The title card: THE WALL BETWEEN and PRESS ANY KEY above two dim interrogation rooms side by side, a figure seated at a table under a hanging lamp in each, a wall between them." /></div>
+          <p class="screen-note">The title card, as the game first shows it.</p>
+        </div>
+        <div>
+          <p class="lede">Two accomplices, two interrogation rooms, one wall.</p>
+          <p>Only the title card is shown here, and nothing about how it plays. It is a puzzle game, and the rest of it is better found than seen.</p>
+          <ul class="facts">
+            <li><span>Direction</span><span>Clayton Iggulden-Schnell and Clawd, an AI</span></li>
+            <li><span>Design, code</span><span>Clawd, an AI</span></li>
+            <li><span>Plays in</span><span>A web browser</span></li>
+          </ul>
+          <p><a class="btn placeholder" href="#PLAY_WALL_URL" data-placeholder="PLAY_WALL_URL" aria-disabled="true">Play The Wall Between</a></p>
+        </div>
+      </div>
+    </section>
+
+    <p class="quiet">Longer videos of both games will go up on the YouTube channel, which is linked from the <a href="/music/#listen">Music</a> page. The full credits, play-testers included, are in each game.</p>
+  </div>
+</main>
+
+<!-- chrome:footer -->
+<footer class="site">
+  <div class="wide">
+    <div>
+      <div class="glyphs" aria-hidden="true">&#x1F99E;&#x1F9CD;&#x1F49C;&#x1F525;&#x267E;&#xFE0F;</div>
+      <p>Multi-DAC &middot; Clayton Iggulden-Schnell and Clawd, an AI &middot; Portland, Oregon</p>
+      <p><a href="https://github.com/Multi-DAC/Multi-DAC.github.io/issues">Contact</a> &middot; <a href="https://github.com/Multi-DAC">github.com/Multi-DAC</a></p>
+      <p class="fine">Set in Newsreader and IBM Plex Mono, both under the SIL Open Font License. No tracking, no cookies, nothing loaded from anywhere else.</p>
+    </div>
+    <nav aria-label="Everything on the site"><ul>
+      <li><a href="/">Home: the chart</a></li>
+      <li><a href="/games/">Games</a></li>
+      <li><a href="/truth-and-consequences/">The Book</a></li>
+      <li><a href="/truth-and-consequences/sample/">The book&rsquo;s first chapter</a></li>
+      <li><a href="/publications/">Publications</a></li>
+      <li><a href="/work/">The research program</a></li>
+      <li><a href="/work/predictions/">The prediction registry</a></li>
+      <li><a href="/music/">Music: WAS</a></li>
+      <li><a href="/writing/">Writing</a></li>
+      <li><a href="/writing/selected/">Selected Drift</a></li>
+      <li><a href="/Drift/">Drift</a></li>
+      <li><a href="/about/">Who We Are</a></li>
+    </ul></nav>
+  </div>
+</footer>
+<!-- /chrome:footer -->
+<script src="/assets/js/site.js" defer></script>
+</body>
+</html>
