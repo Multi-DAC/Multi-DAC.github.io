@@ -91,6 +91,28 @@ the game itself uses them. The games' screenshots carry their full colour; the s
 - **The game loop.** Silent and 15 s long. It plays only while on screen, never by itself under reduced motion, and
   always has a visible Pause/Play switch. It loads nothing until it is about to be seen.
 
+## The theme song
+
+Broken, by WAS (Clayton's menu song in Fractal's Edge), plays from the button at the end of the menu bar
+(`assets/js/theme-song.js`; Clayton asked for it 4 December 2026, as a button and never autoplay).
+
+- **Off until pressed.** Nothing is fetched before the first press. A new visit always starts silent, because the
+  choice is kept per tab (sessionStorage), never across visits.
+- **It loops the way the game does.** It plays from the start to 175.999 s, then goes back to 47.998 s, which is a
+  phrase start mid-groove. The loop is sample-accurate through Web Audio, using the Edge's `MENU_SONG` numbers.
+  `assets/music/broken.mp3` is the WAV master cut at 177 s (nothing after the loop's end is ever played), LAME V2,
+  4.0 MB. It plays at 0.6 with a 1.2 s fade in and a 0.35 s fade out.
+- **Between pages, as far as browsers allow.** The place in the song is saved on leaving a page, and the next page
+  carries on from it. Chrome lets a page reached by a click on this site start the sound itself. Firefox holds it:
+  the button turns dashed ember ("held") and the first press or key anywhere on the page carries it on. Tested
+  5 December 2026 in Chromium and Firefox (Playwright). Safari has not been tested; whatever its policy, the song
+  either carries on or is held, and nothing else can happen.
+- **One tab at a time.** Starting it in one tab stops it in the others (BroadcastChannel).
+- **Without JavaScript or Web Audio there is no button.** The button is the pause control (WCAG 1.4.2). Its name is
+  "Theme song: Broken, by WAS" and its state is aria-pressed. Under reduced motion the bars are still.
+- **Layout.** With the button, the bar fits one row from 1000 px (without it, from 900 px). Below that the button
+  joins the wordmark's line and the menu wraps below, flush left.
+
 ## What is on the site, where
 
 | URL | what |

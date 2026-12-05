@@ -68,7 +68,14 @@ HEAD = '''<!-- chrome:head -->
 <link rel="preload" href="/assets/fonts/newsreader-opsz.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="stylesheet" href="/assets/css/multidac.css" />
 <script>document.documentElement.classList.add("js")</script>
+<script src="/assets/js/theme-song.js" defer></script>
 <!-- /chrome:head -->'''
+
+# The theme song (assets/js/theme-song.js): a toggle, off until pressed, last in the bar. Its name carries the word on
+# the button (WCAG 2.5.3) and its state is aria-pressed, never the label. CSS hides it until html.js is set.
+THEME_SONG = ('<button class="theme-song" type="button" aria-pressed="false" aria-label="Theme song: Broken, by WAS">'
+              '<span class="ts-icon" aria-hidden="true"><span class="note">&#x266A;</span>'
+              '<span class="eq"><i></i><i></i><i></i></span></span>Broken</button>')
 
 
 def masthead(section, is_index):
@@ -85,6 +92,7 @@ def masthead(section, is_index):
             f'<header class="masthead">\n  <div class="bar">\n'
             f'    <a class="wordmark" href="/"{home_cur}>{glyph}<span>Multi<span class="dot">&middot;</span>DAC</span></a>\n'
             f'    <nav class="top" aria-label="Main"><ul>{"".join(items)}</ul></nav>\n'
+            f'    {THEME_SONG}\n'
             f'  </div>\n</header>\n<!-- /chrome:masthead -->')
 
 

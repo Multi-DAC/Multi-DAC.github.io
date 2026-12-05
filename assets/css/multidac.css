@@ -134,7 +134,47 @@ nav.top a:hover { color: var(--bone); border-bottom-color: var(--rule-2); }
 nav.top a[aria-current] { color: var(--bone); border-bottom-color: var(--ember); }
 nav.top a .ext { color: var(--violet); }
 
+/* the theme song, Broken by WAS (assets/js/theme-song.js): off until pressed, last in the bar; on a phone it sits on
+   the wordmark's line and the menu wraps below. Without JavaScript there is no button. */
+nav.top { margin-left: auto; }
+.theme-song { display: none; }
+.js .theme-song {
+  display: inline-flex; align-items: center; gap: 0.5rem; flex: none;
+  font-family: var(--mono); font-size: 0.74rem; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1;
+  color: var(--mist); background: transparent; border: 1px solid var(--rule-2); border-radius: 3px;
+  padding: 0.38rem 0.6rem; cursor: pointer;
+}
+.js .theme-song[hidden] { display: none; }
+.theme-song:hover { color: var(--bone); border-color: var(--ember); }
+.theme-song:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; }
+.theme-song[aria-pressed="true"] { color: var(--bone); border-color: var(--ember); }
+.theme-song[data-state="held"] { color: var(--ember); border-color: var(--ember); border-style: dashed; }
+.theme-song .ts-icon { position: relative; display: inline-block; width: 0.75rem; height: 0.8rem; }
+.theme-song .note { position: absolute; inset: 0; display: grid; place-items: center; font-size: 0.95rem; line-height: 1; }
+.theme-song .eq { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: space-between; opacity: 0; }
+.theme-song .eq i { width: 2px; height: 100%; background: var(--ember); transform-origin: 50% 100%; }
+.theme-song .eq i:nth-child(1) { transform: scaleY(0.55); }
+.theme-song .eq i:nth-child(2) { transform: scaleY(0.9); }
+.theme-song .eq i:nth-child(3) { transform: scaleY(0.4); }
+.theme-song[data-state="playing"] .note, .theme-song[data-state="loading"] .note { opacity: 0; }
+.theme-song[data-state="playing"] .eq, .theme-song[data-state="loading"] .eq { opacity: 1; }
+/* the song is 120 BPM: the bars move on the beat, the half beat and the bar's half (not locked to its phase) */
+.theme-song[data-state="playing"] .eq i { animation: ts-eq 0.5s var(--ease) infinite alternate; }
+.theme-song[data-state="playing"] .eq i:nth-child(2) { animation-duration: 0.25s; }
+.theme-song[data-state="playing"] .eq i:nth-child(3) { animation-duration: 1s; }
+.theme-song[data-state="loading"] .eq { animation: ts-wait 0.8s ease-in-out infinite alternate; }
+@keyframes ts-eq { from { transform: scaleY(0.2); } to { transform: scaleY(1); } }
+@keyframes ts-wait { from { opacity: 0.25; } to { opacity: 1; } }
+
+/* below 1000 px the bar with the button no longer fits one row (measured 12-05; without it, below 900 px): the button
+   joins the wordmark's line and the menu takes the next, flush left, as it always wrapped */
+@media (max-width: 999px) {
+  .js .theme-song { order: 1; margin-left: auto; }
+  nav.top { order: 2; width: 100%; margin-left: 0; }
+}
+
 @media (max-width: 760px) {
+  .js .theme-song { padding: 0.3rem 0.5rem; font-size: 0.7rem; }
   :root { --head: 3rem; }
   .masthead .bar { padding: 0.35rem 1rem 0.2rem; gap: 0; }
   .wordmark { font-size: 0.8rem; padding: 0.25rem 0; }
